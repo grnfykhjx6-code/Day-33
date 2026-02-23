@@ -1,0 +1,15 @@
+"""
+Day 33 Activity Solution: Correlation Heatmaps
+"""
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+path = "data/day33_corr.csv"
+df = pd.read_csv(path)
+
+corr = df.corr()
+sns.heatmap(corr, annot=True, cmap="coolwarm", vmin=-1, vmax=1)
+plt.title("Correlation Heatmap")
+plt.show()
